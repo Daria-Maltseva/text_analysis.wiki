@@ -183,7 +183,7 @@ def get_lemma(word):
 In[32]: create set of lemmas (normal forms) 
 ```
 morph = pymorphy2.MorphAnalyzer()
-dict = [morph.parse(word) for word in bag_of_words] #обработанный с помощью парсера словарь слов с информацией о каждом слове
+dict = [morph.parse(word) for word in bag_of_words] #обработанный с помощью парсера словарь слов с информацией о каждом слове (!) OR clean_tokens should be here, depending on the used names 
 normal_forms = [word[0].normal_form for word in dict]
 print(normal_forms)
 ```
