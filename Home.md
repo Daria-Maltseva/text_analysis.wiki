@@ -1,5 +1,5 @@
 Welcome to the text_analysis wiki!
 
 [[Get started|start]]    
-[[Analysis|analysis]]
+[[Analysis|analysis]]    
 [[Results|results]]
