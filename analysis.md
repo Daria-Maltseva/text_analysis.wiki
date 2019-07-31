@@ -1,5 +1,8 @@
 # Analysis of texts 
 
+[[Special add-ons|added]]
+
+
 ## Start 
 
 Create .txt file and put it to the directory.     
