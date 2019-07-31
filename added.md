@@ -98,5 +98,42 @@ The result is:
 ```
 
 **Katya's approach:**
+Character "-":    
+```
+import string
+def tokenizer(text):
+    for elem in set(string.punctuation + '«»…—-–'): ##use this to remove '-' character 
+        if elem in text:
+            text = text.replace(elem, ' ')
+    return(''.join(word for word in text if not word.isdigit()).lower().split())
+tokens = tokenizer(text)
+print(tokens)
+```
+Extra words: 
+```
+from nltk.corpus import stopwords
+sr1 = stopwords.words('russian')
+sr1.append('это') # add extra words one by one 
+print(sr1)
+
+clean_tokens = tokens[:] 
+sr = sr1
+for token in tokens:
+    if token in sr1:
+        clean_tokens.remove(token)
+```
+For normal forms: 
+```
+from nltk.corpus import stopwords
+sr1 = stopwords.words('russian')
+sr1.append('это') 
+print(sr1)
+
+clean_normal_forms = normal_forms[:] 
+sr = sr1
+for word in normal_forms:
+    if word in sr:
+        clean_normal_forms.remove(word)
+```
 
 
