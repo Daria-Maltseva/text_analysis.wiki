@@ -1,10 +1,62 @@
 # Special procedures added
 
+## Word clouds
 ```
+pip install wordcloud 
+pip install matplotlib
+
+import numpy as np
+import pandas as pd
+from os import path
+from PIL import Image
+from wordcloud import WordCloud, STOPWORDS, ImageColorGenerator
+import matplotlib.pyplot as plt
+% matplotlib inline
+
+new_stopwords1 = ['это', 'хотя', 'кого', 'кроме', 'таких', 'который','какой','тот','стать','дать','один','такой','самый']
+
+words = clean_normal_forms[:] 
+sr = new_stopwords1
+for word in clean_normal_forms:
+    if word in sr:
+        words.remove(word)
+
+words = str(words)
+words = [i.replace("\\","").replace("\"","").replace("\'","").strip() 
+   for i in words.split()]
+
+wc = WordCloud(width = 800, height = 800, 
+                background_color ='white', 
+                min_font_size = 10,
+               collocations = False).generate(str(words))
+
+plt.figure()
+plt.imshow(wc, interpolation="bilinear")
+plt.axis("off")
+plt.show()
+
 wc.to_file("2018.png")
 ```
+
+## Sorting
+
 ```
+import collections
+def tf(text):
+    tf_text = collections.Counter(clean_normal_forms)
+    for i in tf_text:
+        tf_text[i] = tf_text[i]/float(len(clean_normal_forms))
+    return tf_text
+
+print(tf(text))
+
+freq = nltk.FreqDist(tf(text)) 
+for key, val in freq.items(): 
+    print (str(key) + ':' + str(val))
+
 freq['вциома']
+
+freq.most_common(30)
 ```
 
 ### Removing extra stop-words and characters
