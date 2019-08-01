@@ -59,7 +59,7 @@ freq['вциома']
 freq.most_common(30)
 ```
 
-### Removing extra stop-words and characters
+## Removing extra stop-words and characters
 **Dasha's way:**    
 `clean_tokens` 
 ```
@@ -156,8 +156,8 @@ The result is:
  ('вопрос', 338),
 ```
 
-**Katya's approach:**
-Character "-":    
+**Katya's approach:**       
+Character "-":        
 ```
 import string
 def tokenizer(text):
