@@ -1,5 +1,8 @@
 # Special procedures added
 
+```
+wc.to_file("2018.png")
+```
 ### Removing extra stop-words and characters
 **Dasha's way:**    
 `clean_tokens` 
