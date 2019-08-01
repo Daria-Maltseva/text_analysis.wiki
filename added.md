@@ -3,6 +3,10 @@
 ```
 wc.to_file("2018.png")
 ```
+```
+freq['вциома']
+```
+
 ### Removing extra stop-words and characters
 **Dasha's way:**    
 `clean_tokens` 
