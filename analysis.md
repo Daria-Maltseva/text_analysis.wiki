@@ -491,3 +491,13 @@ for a in E:
     net.write('{0} {1} {2}\n'.format(E[a][0],E[b][0],E[a][1][b]))
 net.close()
 ```
+
+
+# Analysis of networks 
+Open network     
+Delete loops    
+Bidirected arcs to edges -- SUM    
+Line cut     
+Islands    
+
+Network with deleted loops - Input degree - Extract according to partition (used for visualization)
